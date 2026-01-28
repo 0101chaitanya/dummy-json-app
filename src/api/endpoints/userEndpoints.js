@@ -28,7 +28,42 @@ const userEndpoints = {
             params
         });
     },
-    // getUser
+    sortAndOrderUsers: (params) => {
+        // ?key=hair.color&value=Brown
+        return api.get(`users`, {
+            params
+        });
+    },
+    getCartsById: (id, params) => {
+        // ?key=hair.color&value=Brown
+        return api.get(`users/${id}/carts`, {
+            params
+        });
+    },
+    getPostsById: (id, params) => {
+        // ?key=hair.color&value=Brown
+        return api.get(`users/${id}/posts`, {
+            params
+        });
+    },
+    getTodosById: (id, params) => {
+        // ?key=hair.color&value=Brown
+        return api.get(`users/${id}/todos`, {
+            params
+        });
+    },
+    addNewUserToDatabase: (data, params) => {
+        return api.post(`/users/add`, data
+            , {
+                params
+            })
+    },
+    updateAnUser: (id, data, params) => {
+        return api.put(`/users/${id}`, data, {params})
+    },
+    deleteAnUser: (id, params) => {
+        return api.delete(`/users/${id}`, {params})
+    }
 }
 
 
